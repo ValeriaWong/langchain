@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import (
     TYPE_CHECKING,
     Annotated,
@@ -100,7 +100,7 @@ def _human_decision_record(
     return {
         "type": decision["type"],
         "edited_action": decision["edited_action"] if decision["type"] == "edit" else None,
-        "decided_at": datetime.now(timezone.utc).isoformat(),
+        "decided_at": datetime.now(UTC).isoformat(),
         "tool_call_id": tool_call.get("id"),
         "interrupt_mode": interrupt_mode,
     }
